@@ -275,7 +275,8 @@
             log('🔄 Loading ideas from template project...', 'info');
             
             try {
-                const url = `https://${siteName}.atlassian.net/rest/api/3/search/jql?jql=project=${templateKey} AND type=idea&fields=summary,description&maxResults=100`;
+                const jiraUrl = `https://${siteName}.atlassian.net/rest/api/3/search/jql?jql=project=${templateKey} AND type=idea&fields=summary,description&maxResults=100`;
+                const url = `https://corsproxy.io/?${encodeURIComponent(jiraUrl)}`;
                 
                 const response = await fetch(url, {
                     method: 'GET',
