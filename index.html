@@ -276,7 +276,7 @@
             
             try {
                 const jiraUrl = `https://${siteName}.atlassian.net/rest/api/3/search/jql?jql=project=${templateKey} AND type=idea&fields=summary,description&maxResults=100`;
-                const url = `https://corsproxy.io/?${encodeURIComponent(jiraUrl)}`;
+                const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(jiraUrl)}`;
                 
                 const response = await fetch(url, {
                     method: 'GET',
@@ -340,7 +340,8 @@
                 log(`📝 Copying idea ${ideaNumber}/${templateIdeas.length}: "${idea.fields.summary}"`, 'info');
                 
                 try {
-                    const url = `https://${siteName}.atlassian.net/rest/api/3/issue`;
+                    const jiraUrl = `https://${siteName}.atlassian.net/rest/api/3/issue`;
+                    const url = `https://corsproxy.io/?${encodeURIComponent(jiraUrl)}`;
                     
                     const payload = {
                         fields: {
