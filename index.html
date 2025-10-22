@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira Product Discovery Idea Copier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #34495e;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-secondary:hover:not(:disabled) {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+        
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 2px solid #e0e0e0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .success {
+            color: #48bb78;
+            font-weight: 500;
+        }
+        
+        .error {
+            color: #f56565;
+            font-weight: 500;
+        }
+        
+        .info {
+            color: #4299e1;
+        }
+        
+        .warning {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #7d6608;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #1565c0;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #0d47a1;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Jira Product Discovery Idea Copier</h1>
+        <p class="subtitle">Copy ideas from your template project to new projects</p>
+
+        <div class="instructions">
+            <h3>📖 How to Use This Tool:</h3>
+            <ol>
+                <li>Fill in your Jira credentials below (your info is only stored in your browser)</li>
+                <li>Enter your template project key and click "Load Ideas"</li>
+                <li>Enter your new project key and click "Copy Ideas"</li>
+                <li>All idea names and descriptions will be copied with formatting intact!</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>Step 1: Your Jira Credentials</h2>
+            <label for="siteName">Jira Site Name (the part before .atlassian.net)</label>
+            <input type="text" id="siteName" placeholder="e.g., reasonone">
+            
+            <label for="email">Your Jira Email Address</label>
+            <input type="email" id="email" placeholder="your.email@company.com">
+            
+            <label for="apiToken">API Token (create at id.atlassian.com/manage-profile/security/api-tokens)</label>
+            <input type="password" id="apiToken" placeholder="Paste your API token here">
+        </div>
+        
+        <div class="section">
+            <h2>Step 2: Template Project</h2>
+            <label for="templateKey">Template Project Key</label>
+            <input type="text" id="templateKey" placeholder="e.g., DPV">
+            
+            <div class="button-group">
+                <button class="btn-primary" onclick="loadTemplateIdeas()">Load Ideas from Template</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Step 3: Copy to New Project</h2>
+            <div class="warning">
+                ⚠️ First, load ideas from your template project above. Then enter the new project key below.
+            </div>
+            
+            <label for="targetKey">New Project Key (where to copy ideas)</label>
+            <input type="text" id="targetKey" placeholder="e.g., NEWPROJ">
+            
+            <div class="button-group">
+                <button class="btn-secondary" onclick="copyIdeasToNewProject()" id="copyBtn" disabled>Copy Ideas to New Project</button>
+            </div>
+        </div>
+        
+        <div class="output" id="output"></div>
+    </div>
+
+    <script>
+        let templateIdeas = [];
+        
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type;
+            output.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+        
+        function getAuthHeader() {
+            const email = document.getElementById('email').value.trim();
+            const apiToken = document.getElementById('apiToken').value.trim();
+            return 'Basic ' + btoa(email + ':' + apiToken);
+        }
+        
+        function getSiteName() {
+            return document.getElementById('siteName').value.trim();
+        }
+        
+        async function loadTemplateIdeas() {
+            clearOutput();
+            const templateKey = document.getElementById('templateKey').value.trim();
+            const siteName = getSiteName();
+            
+            if (!siteName || !document.getElementById('email').value || !document.getElementById('apiToken').value || !templateKey) {
+                log('❌ Please fill in all fields in Step 1 and Step 2', 'error');
+                return;
+            }
+            
+            log('🔄 Loading ideas from template project...', 'info');
+            
+            try {
+                const url = `https://${siteName}.atlassian.net/rest/api/3/search/jql?jql=project=${templateKey} AND type=idea&fields=summary,description&maxResults=100`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Failed to load ideas: ${response.status} - ${errorText}`);
+                }
+                
+                const data = await response.json();
+                templateIdeas = data.issues || [];
+                
+                if (templateIdeas.length === 0) {
+                    log('⚠️ No ideas found in template project. Make sure the project key is correct and contains ideas.', 'warning');
+                    document.getElementById('copyBtn').disabled = true;
+                } else {
+                    log(`✅ Successfully loaded ${templateIdeas.length} ideas from template project!`, 'success');
+                    log('📋 Ideas found:', 'info');
+                    templateIdeas.forEach((idea, index) => {
+                        log(`   ${index + 1}. ${idea.fields.summary}`, 'info');
+                    });
+                    document.getElementById('copyBtn').disabled = false;
+                }
+                
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, 'error');
+                log('💡 Make sure your credentials are correct and you have access to the project.', 'info');
+                document.getElementById('copyBtn').disabled = true;
+            }
+        }
+        
+        async function copyIdeasToNewProject() {
+            const targetKey = document.getElementById('targetKey').value.trim();
+            const siteName = getSiteName();
+            
+            if (!targetKey) {
+                log('❌ Please enter a target project key', 'error');
+                return;
+            }
+            
+            if (templateIdeas.length === 0) {
+                log('❌ No template ideas loaded. Please load ideas first.', 'error');
+                return;
+            }
+            
+            clearOutput();
+            log(`🚀 Starting to copy ${templateIdeas.length} ideas to project ${targetKey}...`, 'info');
+            
+            let successCount = 0;
+            let errorCount = 0;
+            
+            for (let i = 0; i < templateIdeas.length; i++) {
+                const idea = templateIdeas[i];
+                const ideaNumber = i + 1;
+                
+                log(`📝 Copying idea ${ideaNumber}/${templateIdeas.length}: "${idea.fields.summary}"`, 'info');
+                
+                try {
+                    const url = `https://${siteName}.atlassian.net/rest/api/3/issue`;
+                    
+                    const payload = {
+                        fields: {
+                            project: {
+                                key: targetKey
+                            },
+                            issuetype: {
+                                name: 'idea'
+                            },
+                            summary: idea.fields.summary,
+                            description: idea.fields.description || {
+                                type: 'doc',
+                                version: 1,
+                                content: []
+                            }
+                        }
+                    };
+                    
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': getAuthHeader(),
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.errorMessages ? errorData.errorMessages.join(', ') : 'Unknown error');
+                    }
+                    
+                    const result = await response.json();
+                    log(`   ✅ Created: ${result.key}`, 'success');
+                    successCount++;
+                    
+                } catch (error) {
+                    log(`   ❌ Failed: ${error.message}`, 'error');
+                    errorCount++;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            log('', 'info');
+            log('═══════════════════════════════════════', 'info');
+            log(`🎉 Copy complete!`, 'success');
+            log(`✅ Successfully copied: ${successCount} ideas`, 'success');
+            if (errorCount > 0) {
+                log(`❌ Failed: ${errorCount} ideas`, 'error');
+            }
+            log('═══════════════════════════════════════', 'info');
+        }
+    </script>
+</body>
+</html>
